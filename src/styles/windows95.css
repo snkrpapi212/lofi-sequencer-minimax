@@ -1,0 +1,197 @@
+/**
+ * @fileoverview Windows 95 style definitions for the lo-fi sequencer.
+ * Implements the classic Windows 95 aesthetic with 3D borders,
+ * gray backgrounds, and period-appropriate UI elements.
+ */
+
+/* CSS Custom Properties for Windows 95 colors */
+:root {
+  /* Windows 95 color palette */
+  --win-gray: #c0c0c0;
+  --win-dark-gray: #808080;
+  --win-darker-gray: #000000;
+  --win-light-gray: #dfdfdf;
+  --win-white: #ffffff;
+  --win-blue: #000080;
+  --win-light-blue: #1084d0;
+  --win-title-text: #ffffff;
+  --win-window-bg: #c0c0c0;
+  
+  /* Accent colors for sequencer */
+  --step-default: #c0c0c0;
+  --step-active: #a855f7;
+  --step-current: #ffff00;
+  --track-bg: #000080;
+  
+  /* Spacing */
+  --border-width: 2px;
+}
+
+/* Reset and base styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, sans-serif;
+  font-size: 11px;
+  background-color: #1a1a2e;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* App container */
+.app-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  padding: 20px;
+}
+
+/* Windows 95 Window */
+.win95-window {
+  background-color: var(--win-window-bg);
+  border: 2px solid;
+  border-color: var(--win-light-gray) var(--win-darker-gray) var(--win-darker-gray) var(--win-light-gray);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Title Bar */
+.win95-titlebar {
+  background: linear-gradient(90deg, var(--win-blue), var(--win-light-blue));
+  padding: 2px 3px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 24px;
+}
+
+.titlebar-text {
+  color: var(--win-title-text);
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.titlebar-controls {
+  display: flex;
+  gap: 2px;
+}
+
+.win95-control-button {
+  width: 16px;
+  height: 14px;
+  font-size: 10px;
+  font-weight: bold;
+  background-color: var(--win-gray);
+  border: 2px solid;
+  border-color: var(--win-light-gray) var(--win-darker-gray) var(--win-darker-gray) var(--win-light-gray);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.win95-control-button:active {
+  border-color: var(--win-darker-gray) var(--win-light-gray) var(--win-light-gray) var(--win-darker-gray);
+}
+
+.win95-control-button.close-button {
+  color: #000;
+}
+
+/* Window content area */
+.win95-content {
+  padding: 12px;
+}
+
+/* Windows 95 Buttons */
+.win95-button {
+  background-color: var(--win-gray);
+  border: 2px solid;
+  border-color: var(--win-light-gray) var(--win-darker-gray) var(--win-darker-gray) var(--win-light-gray);
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 1px 1px 0 var(--win-dark-gray);
+}
+
+.win95-button:active {
+  border-color: var(--win-darker-gray) var(--win-light-gray) var(--win-light-gray) var(--win-darker-gray);
+  box-shadow: none;
+  transform: translate(1px, 1px);
+}
+
+.play-button.playing {
+  background-color: var(--win-blue);
+  color: white;
+}
+
+/* Controls container */
+.controls-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--win-dark-gray);
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.control-label {
+  font-weight: bold;
+  font-size: 11px;
+}
+
+/* Tempo slider */
+.tempo-slider {
+  width: 120px;
+  cursor: pointer;
+  accent-color: var(--win-blue);
+}
+
+/* Preset select */
+.preset-select {
+  background-color: var(--win-white);
+  border: 2px solid;
+  border-color: var(--win-light-gray) var(--win-darker-gray) var(--win-darker-gray) var(--win-light-gray);
+  padding: 2px 6px;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.preset-select:focus {
+  outline: 2px solid var(--win-blue);
+  outline-offset: -2px;
+}
+
+/* Clear button */
+.clear-button {
+  color: #000;
+}
+
+/* Keyboard help */
+.keyboard-help {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--win-light-gray);
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--win-dark-gray);
+}

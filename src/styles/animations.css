@@ -1,0 +1,165 @@
+/**
+ * @fileoverview Animation styles for the lo-fi sequencer.
+ * Includes the rain background effect and other animated elements.
+ */
+
+/* Rain background container */
+.rain-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+  overflow: hidden;
+}
+
+/* Individual rain drop */
+.rain-drop {
+  position: absolute;
+  top: -20px;
+  width: 2px;
+  height: 20px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* CRT scanline effect overlay */
+.rain-background::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1) 0px,
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* Step button glow animation - used for active steps */
+@keyframes step-glow {
+  0%, 100% {
+    box-shadow: 0 0 6px var(--step-active, #a855f7);
+  }
+  50% {
+    box-shadow: 0 0 14px var(--step-active, #a855f7), 0 0 20px rgba(168, 85, 247, 0.4);
+  }
+}
+
+/* Play button animation when playing */
+@keyframes play-pulse {
+  0%, 100% {
+    background-color: var(--win-blue, #000080);
+  }
+  50% {
+    background-color: #3b82f6;
+  }
+}
+
+.play-button.playing {
+  animation: play-pulse 1s ease-in-out infinite;
+}
+
+/* Window focus animation */
+@keyframes window-focus {
+  0% {
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+  }
+  100% {
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3), 0 0 20px rgba(16, 132, 208, 0.3);
+  }
+}
+
+.win95-window:focus-within {
+  animation: window-focus 2s ease-in-out infinite alternate;
+}
+
+/* Vinyl record spin effect (for potential future use) */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Text flicker for lo-fi feel */
+@keyframes text-flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0.8;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.9;
+  }
+  97% {
+    opacity: 1;
+  }
+}
+
+/* Apply subtle flicker to window title */
+.win95-titlebar .titlebar-text {
+  animation: text-flicker 4s infinite;
+}
+
+/* Chord strum animation */
+@keyframes chord-strum {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Utility classes */
+.animate-glow {
+  animation: step-glow 0.5s ease-in-out infinite alternate;
+}
+
+.animate-fall {
+  animation: fall linear infinite;
+}

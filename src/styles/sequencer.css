@@ -1,0 +1,186 @@
+/**
+ * @fileoverview Sequencer-specific styles for the step grid and controls.
+ * Handles the 16-step x 4-track grid layout and step button styling.
+ */
+
+/* Sequencer container */
+.sequencer-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Beat indicators row */
+.beat-indicators {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 3px;
+  margin-left: 80px;
+  margin-bottom: 4px;
+}
+
+.beat-marker {
+  height: 8px;
+  background-color: var(--win-light-gray);
+  border: 1px solid var(--win-dark-gray);
+  border-radius: 1px;
+}
+
+.beat-marker.strong {
+  background-color: var(--win-dark-gray);
+}
+
+.beat-marker.playing {
+  background-color: var(--win-blue);
+  animation: pulse-beat 0.1s ease-out;
+}
+
+@keyframes pulse-beat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Track row */
+.track-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Track label and mute button */
+.track-label-container {
+  width: 72px;
+  flex-shrink: 0;
+}
+
+.mute-button {
+  width: 100%;
+  padding: 4px 6px;
+  font-size: 10px;
+  font-weight: bold;
+  background-color: var(--track-bg);
+  color: white;
+  border: 2px solid;
+  border-color: var(--win-light-gray) var(--win-darker-gray) var(--win-darker-gray) var(--win-light-gray);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.1s ease;
+}
+
+.mute-button:hover {
+  opacity: 0.9;
+}
+
+.mute-button.muted {
+  background-color: var(--win-dark-gray);
+  border-style: dashed;
+  color: var(--win-dark-gray);
+  background-color: var(--win-gray);
+}
+
+.mute-button.muted:hover {
+  opacity: 1;
+}
+
+/* Steps container */
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 3px;
+  flex: 1;
+}
+
+/* Individual step button */
+.step-button {
+  aspect-ratio: 1;
+  min-width: 24px;
+  height: 24px;
+  background-color: var(--step-default);
+  border: 2px solid;
+  border-color: var(--win-light-gray) var(--win-darker-gray) var(--win-darker-gray) var(--win-light-gray);
+  cursor: pointer;
+  transition: all 0.1s ease;
+  position: relative;
+}
+
+.step-button:hover {
+  background-color: var(--win-white);
+}
+
+.step-button:active {
+  border-color: var(--win-darker-gray) var(--win-light-gray) var(--win-light-gray) var(--win-darker-gray);
+}
+
+/* Active step (has sound) */
+.step-button.active {
+  background-color: var(--step-active);
+  box-shadow: 0 0 8px var(--step-active), inset 0 0 4px rgba(255, 255, 255, 0.3);
+  border-color: #9333ea;
+  animation: glow-pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow-pulse {
+  0% {
+    box-shadow: 0 0 6px var(--step-active);
+  }
+  100% {
+    box-shadow: 0 0 12px var(--step-active), 0 0 18px rgba(168, 85, 247, 0.5);
+  }
+}
+
+/* Current step (playing) */
+.step-button.current-step {
+  border-color: var(--step-current);
+  border-width: 3px;
+}
+
+/* Combine active and current */
+.step-button.active.current-step {
+  box-shadow: 0 0 15px var(--step-active), 0 0 8px var(--step-current);
+}
+
+/* Keyboard selected step */
+.step-button.selected {
+  outline: 2px dashed var(--win-blue);
+  outline-offset: 1px;
+}
+
+/* Current step indicator for inactive steps */
+.step-button.current-step:not(.active) {
+  position: relative;
+}
+
+.step-button.current-step:not(.active)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background-color: var(--step-current);
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .steps-container {
+    gap: 2px;
+  }
+  
+  .step-button {
+    min-width: 18px;
+    height: 18px;
+  }
+  
+  .beat-indicators {
+    margin-left: 60px;
+  }
+  
+  .track-label-container {
+    width: 52px;
+  }
+}
